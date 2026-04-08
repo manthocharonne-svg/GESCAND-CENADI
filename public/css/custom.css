@@ -1,0 +1,458 @@
+/* custom.css - CENADI Gestion des Stages — Vert & Blanc */
+
+@import url('reset.css');
+@import url('variables.css');
+@import url('base.css');
+@import url('components.css');
+@import url('layout.css');
+@import url('icons.css');
+
+/* ============================================
+   GRIDS UTILITAIRES (fix cards mal positionnées)
+   ============================================ */
+.grid { display: grid; }
+.grid-cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
+.grid-cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+.grid-cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+
+@media (max-width: 1024px) {
+    .grid-cols-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-cols-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .grid-cols-4, .grid-cols-3, .grid-cols-2 { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   SIDEBAR — Vert CENADI
+   ============================================ */
+.sidebar {
+    background: var(--sidebar-bg) !important;
+    border-right: 1px solid var(--sidebar-border);
+}
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    border-left: 3px solid transparent;
+    transition: all var(--transition-base);
+    position: relative;
+}
+.sidebar-link:hover {
+    background: var(--sidebar-link-hover);
+    border-left-color: rgba(34,197,94,0.4);
+    color: var(--white);
+}
+.sidebar-link.active {
+    background: var(--sidebar-link-active-bg) !important;
+    border-left-color: var(--sidebar-link-active-border) !important;
+    color: var(--primary) !important;
+}
+.sidebar-link.active .icon svg {
+    stroke: var(--primary);
+}
+
+/* Badge notification dans sidebar */
+.sidebar-link .notif-badge {
+    margin-left: auto;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    background: var(--danger);
+    color: #fff;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    animation: pulse-badge 2s infinite;
+}
+.sidebar-link .notif-badge.green {
+    background: var(--primary);
+}
+@keyframes pulse-badge {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.08); }
+}
+
+/* Section label sidebar */
+.sidebar-section-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: var(--space-4) var(--space-4) var(--space-2);
+    margin-top: var(--space-2);
+}
+
+/* Logo CENADI dans sidebar */
+.sidebar-logo span {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* ============================================
+   TOP BAR
+   ============================================ */
+.top-bar {
+    background: var(--topbar-bg) !important;
+    border-bottom: 1px solid var(--topbar-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* ============================================
+   STAT CARDS — Basique (dashboards étudiant/recruteur)
+   ============================================ */
+.stat-card {
+    background: var(--bg-surface);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-800);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-hover));
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-border);
+    box-shadow: 0 10px 30px -10px rgba(34, 197, 94, 0.25);
+}
+.stat-card:hover::before { opacity: 1; }
+.stat-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: var(--space-2);
+}
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+}
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ============================================
+   STAT CARDS PRO — Page statistiques admin
+   ============================================ */
+.stat-card-pro {
+    background: var(--bg-surface);
+    border: 1px solid var(--gray-800);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-card);
+}
+.stat-card-pro::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--primary));
+    opacity: 0.7;
+}
+.stat-card-pro:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -8px rgba(34,197,94,0.2);
+    border-color: var(--primary-border);
+}
+.stat-card-pro .stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-4);
+}
+.stat-card-pro .stat-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+.stat-card-pro .stat-value {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: var(--space-3);
+}
+.stat-card-pro .stat-footer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+.stat-change { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; font-size: 0.72rem; }
+.stat-change-up    { color: var(--success); }
+.stat-change-down  { color: var(--danger); }
+.stat-change-neutral { color: var(--warning); }
+
+/* ============================================
+   PROGRESS BARS
+   ============================================ */
+.progress-track {
+    width: 100%;
+    height: 6px;
+    background: var(--bg-surface-light);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    background: var(--primary);
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    min-width: 2px;
+}
+
+/* ============================================
+   DONUT CHART LEGEND
+   ============================================ */
+.donut-legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--gray-800);
+}
+.donut-legend-item:last-child { border-bottom: none; }
+.donut-legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ============================================
+   CHART CONTAINER
+   ============================================ */
+.chart-container {
+    position: relative;
+    width: 100%;
+    min-height: 200px;
+}
+
+/* ============================================
+   TABLES
+   ============================================ */
+table thead tr {
+    background: var(--table-header-bg) !important;
+}
+table tbody tr:hover {
+    background: var(--table-row-hover) !important;
+}
+table td, table th {
+    border-bottom: 1px solid var(--table-border) !important;
+}
+[data-theme="light"] table { background: var(--bg-surface); }
+[data-theme="light"] table thead th { color: var(--text-muted); }
+
+/* ============================================
+   CARDS MODE CLAIR
+   ============================================ */
+[data-theme="light"] .card,
+[data-theme="light"] .stat-card-pro {
+    box-shadow: var(--shadow-card);
+    border-color: rgba(0,0,0,0.07);
+}
+[data-theme="light"] .stat-value { color: var(--text-main); }
+[data-theme="light"] .stat-card { border-color: rgba(0,0,0,0.08); }
+
+/* ============================================
+   HERO (page d'accueil)
+   ============================================ */
+.hero-section { padding: var(--space-16) 0; }
+[data-theme="dark"] .hero-section {
+    background: radial-gradient(circle at 70% 30%, rgba(34,197,94,.1), transparent 60%),
+                radial-gradient(circle at 20% 80%, rgba(22,163,74,.07), transparent 50%);
+}
+[data-theme="light"] .hero-section {
+    background: radial-gradient(circle at 70% 30%, rgba(22,163,74,.06), transparent 60%);
+}
+.hero-title {
+    font-size: 3rem; line-height: 1.1; font-weight: 800;
+    margin-bottom: var(--space-6); color: var(--text-main);
+}
+.hero-description {
+    font-size: 1.15rem; color: var(--text-muted);
+    margin-bottom: var(--space-10); max-width: 600px;
+}
+.hero-badge {
+    display: inline-flex; padding: .375rem 1rem;
+    background: var(--primary-light); color: var(--primary);
+    border-radius: var(--radius-full); font-weight: 600;
+    font-size: .875rem; margin-bottom: var(--space-6);
+    border: 1px solid var(--primary-border);
+}
+.feature-card {
+    padding: var(--space-8); background: var(--bg-surface);
+    border-radius: var(--radius-lg); border: 1px solid var(--bg-border);
+    transition: all var(--transition-base);
+}
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-border);
+    box-shadow: 0 12px 30px -10px rgba(34,197,94,.2);
+}
+.feature-icon {
+    width: 48px; height: 48px; background: var(--primary-light);
+    color: var(--primary); border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: var(--space-6);
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+.badge { display: inline-flex; align-items: center; gap: 4px; }
+
+/* ============================================
+   AVATARS
+   ============================================ */
+.avatar {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--primary-light); color: var(--primary);
+    font-weight: 700; font-size: .875rem;
+    border: 2px solid var(--primary-border); flex-shrink: 0;
+}
+
+/* ============================================
+   TRANSITIONS THÈME (sans bloquer animations)
+   ============================================ */
+*, *::before, *::after {
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(.4,0,.2,1);
+}
+.animate-fade-in, canvas { transition: none !important; }
+.progress-fill { transition: width 0.8s cubic-bezier(0.4,0,0.2,1) !important; }
+
+/* ============================================
+   THEME TOGGLE BUTTON
+   ============================================ */
+.theme-toggle-btn {
+    background: var(--bg-surface-light);
+    border: 1px solid var(--gray-700);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    transition: all var(--transition-fast);
+}
+.theme-toggle-btn:hover {
+    background: var(--primary-light);
+    border-color: var(--primary-border);
+    color: var(--primary);
+}
+
+/* ============================================
+   ALERT STYLES
+   ============================================ */
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    border: 1px solid;
+    margin-bottom: var(--space-4);
+}
+.alert-success { 
+    background: var(--success-light); 
+    border-color: var(--success-border); 
+    color: var(--success);
+ }
+.alert-danger   {
+     background: var(--danger-light);  
+     border-color: var(--danger-border);  
+     color: var(--danger); 
+    }
+.alert-warning  { 
+    background: var(--warning-light); 
+    border-color: var(--warning-border); 
+    color: var(--warning); 
+}
+.alert-info     { 
+    background: var(--info-light);   
+     border-color: var(--info-border);    
+     color: var(--info); 
+    }
+
+/* ============================================
+   FLEX UTILITAIRES
+   ============================================ */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-1 { flex: 1; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.items-start  { align-items: flex-start; }
+.justify-between { justify-content: space-between; }
+.justify-center  { justify-content: center; }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+
+/* ============================================
+   TEXT UTILITAIRES
+   ============================================ */
+.font-semibold { font-weight: 600; }
+.font-bold     { font-weight: 700; }
+.text-sm  { font-size: 0.875rem; }
+.text-xs  { font-size: 0.75rem; }
+.text-lg  { font-size: 1.125rem; }
+.text-center { text-align: center; }
+.text-muted  { color: var(--text-muted); }
+.text-white  { color: var(--white); }
+.text-primary { color: var(--primary) !important; }
+
+/* ============================================
+   SPACING UTILITAIRES
+   ============================================ */
+.mb-1 { margin-bottom: var(--space-1); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-3 { margin-bottom: var(--space-3); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+.mb-8 { margin-bottom: var(--space-8); }
+.mb-0 { margin-bottom: 0; }
+.mt-4 { margin-top: var(--space-4); }
+.py-8  { padding-top: var(--space-8); padding-bottom: var(--space-8); }
+.py-12 { padding-top: var(--space-12); padding-bottom: var(--space-12); }

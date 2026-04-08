@@ -1,0 +1,58 @@
+/* icons.css - Icônes SVG professionnelles via CSS (sans emojis) */
+
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+.icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Tailles */
+.icon-xs  { font-size: 0.875rem; }
+.icon-sm  { font-size: 1rem; }
+.icon-md  { font-size: 1.25rem; }
+.icon-lg  { font-size: 1.5rem; }
+.icon-xl  { font-size: 1.75rem; }
+.icon-2xl { font-size: 2.25rem; }
+
+/* Couleurs */
+.icon-primary { color: var(--primary); }
+.icon-success { color: var(--success); }
+.icon-danger  { color: var(--danger); }
+.icon-warning { color: var(--warning); }
+.icon-info    { color: var(--info); }
+.icon-violet  { color: var(--violet); }
+.icon-muted   { color: var(--text-muted); }
+.icon-white   { color: #fff; }
+
+/* Conteneurs d'icône avec fond coloré */
+.icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+}
+.icon-box-sm  { width: 32px; height: 32px; font-size: 0.875rem; }
+.icon-box-md  { width: 40px; height: 40px; font-size: 1.1rem; }
+.icon-box-lg  { width: 48px; height: 48px; font-size: 1.25rem; }
+
+.icon-box-primary { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+.icon-box-success { background: var(--success-light); color: var(--success); border: 1px solid var(--success-border); }
+.icon-box-danger  { background: var(--danger-light);  color: var(--danger);  border: 1px solid var(--danger-border); }
+.icon-box-warning { background: var(--warning-light); color: var(--warning); border: 1px solid var(--warning-border); }
+.icon-box-info    { background: var(--info-light);    color: var(--info);    border: 1px solid var(--info-border); }
+.icon-box-violet  { background: var(--violet-light);  color: var(--violet); border: 1px solid rgba(139,92,246,0.2); }

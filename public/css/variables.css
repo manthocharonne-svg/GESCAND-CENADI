@@ -1,0 +1,122 @@
+/* variables.css - Système de design CENADI — Vert & Blanc */
+
+:root,
+[data-theme="dark"] {
+    --bg-app: #060d0a;
+    --bg-surface: #0d1a12;
+    --bg-surface-2: #132018;
+    --bg-surface-light: #1a2e20;
+    --bg-border: rgba(255,255,255,0.07);
+    --white: #ffffff;
+    --text-main: #e4ede7;
+    --text-muted: #7a9b83;
+    --text-inverse: #060d0a;
+    --gray-50: #f0f7f2;
+    --gray-100: #e4ede7;
+    --gray-200: #c4d9ca;
+    --gray-300: #9cbda6;
+    --gray-400: #6e9878;
+    --gray-500: #4d7558;
+    --gray-600: #355240;
+    --gray-700: #243829;
+    --gray-800: #132018;
+    --gray-900: #0d1a12;
+
+    --primary: #22c55e;
+    --primary-hover: #16a34a;
+    --primary-light: rgba(34, 197, 94, 0.12);
+    --primary-border: rgba(34, 197, 94, 0.25);
+
+    --success: #22c55e;
+    --success-light: rgba(34, 197, 94, 0.12);
+    --success-border: rgba(34, 197, 94, 0.25);
+    --danger: #ef4444;
+    --danger-light: rgba(239, 68, 68, 0.12);
+    --danger-border: rgba(239, 68, 68, 0.25);
+    --warning: #f59e0b;
+    --warning-light: rgba(245, 158, 11, 0.12);
+    --warning-border: rgba(245, 158, 11, 0.25);
+    --info: #06b6d4;
+    --info-light: rgba(6, 182, 212, 0.12);
+    --info-border: rgba(6, 182, 212, 0.25);
+    --violet: #8b5cf6;
+    --violet-light: rgba(139, 92, 246, 0.12);
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.5);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.6);
+    --shadow-xl: 0 20px 50px rgba(0,0,0,0.7);
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+
+    --sidebar-bg: #040a06;
+    --sidebar-border: rgba(34, 197, 94, 0.1);
+    --sidebar-link-hover: rgba(34, 197, 94, 0.08);
+    --sidebar-link-active-bg: rgba(34, 197, 94, 0.15);
+    --sidebar-link-active-border: #22c55e;
+    --topbar-bg: rgba(4, 10, 6, 0.92);
+    --topbar-border: rgba(34, 197, 94, 0.1);
+    --table-header-bg: rgba(255,255,255,0.03);
+    --table-row-hover: rgba(34, 197, 94, 0.05);
+    --table-border: rgba(255,255,255,0.06);
+}
+
+[data-theme="light"] {
+    --bg-app: #f0faf4;
+    --bg-surface: #ffffff;
+    --bg-surface-2: #f5fbf7;
+    --bg-surface-light: #d0ecd9;
+    --bg-border: rgba(0,0,0,0.07);
+    --white: #5a5858;
+    --text-main: #0f2318;
+    --text-muted: #4d7558;
+    --text-inverse: #ffffff;
+    --gray-700: #c4d9ca;
+    --gray-800: #e4ede7;
+    --gray-900: #f0f7f2;
+    --primary: #16a34a;
+    --primary-hover: #15803d;
+    --primary-light: rgba(22, 163, 74, 0.08);
+    --primary-border: rgba(22, 163, 74, 0.2);
+    --success: #16a34a;
+    --success-light: rgba(22, 163, 74, 0.08);
+    --success-border: rgba(22, 163, 74, 0.2);
+    --danger: #dc2626;
+    --danger-light: rgba(220, 38, 38, 0.08);
+    --danger-border: rgba(220, 38, 38, 0.2);
+    --warning: #d97706;
+    --warningi: #3ecc06;
+    --warning-light: rgba(217, 119, 6, 0.08);
+    --warning-border: rgba(217, 119, 6, 0.2);
+    --info: #0891b2;
+    --info-light: rgba(8, 145, 178, 0.08);
+    --info-border: rgba(8, 145, 178, 0.2);
+    --violet: #7c3aed;
+    --violet-light: rgba(124, 58, 237, 0.08);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+    --shadow-xl: 0 20px 50px rgba(0,0,0,0.15);
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.08), 0 1px 0 rgba(0,0,0,0.03);
+    --sidebar-bg: #a8da99;
+    --sidebar-border: rgba(34, 197, 94, 0.12);
+    --sidebar-link-hover: rgba(255,255,255,0.07);
+    --sidebar-link-active-bg: rgba(34, 197, 94, 0.18);
+    --sidebar-link-active-border: #22c55e;
+    --topbar-bg: rgba(255,255,255,0.95);
+    --topbar-border: rgba(0,0,0,0.08);
+    --table-header-bg: rgba(0,0,0,0.02);
+    --table-row-hover: rgba(22, 163, 74, 0.04);
+    --table-border: rgba(0,0,0,0.07);
+
+}
+
+:root {
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+    --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+    --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem;
+    --radius-sm: 0.3rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+    --radius-xl: 1rem; --radius-full: 9999px;
+    --transition-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+    --sidebar-width: 270px; --header-height: 64px; --container-max: 1280px;
+}
